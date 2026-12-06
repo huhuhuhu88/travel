@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>2027 台南春節三天兩夜家族行程表（2/4–2/6）</title>
+<style>
+  :root {
+    --primary: #9E2A2B;
+    --primary-light: #FDF3F3;
+    --accent: #D97706;
+    --accent-bg: #FEF7EC;
+    --bg: #FAF8F5;
+    --card-bg: #FFFFFF;
+    --text-main: #222222;
+    --text-sub: #555555;
+    --border: #E6DFD5;
+    --nav-blue: #1D4ED8;
+    --nav-blue-bg: #EFF6FF;
+    --park-green: #15803D;
+    --park-green-bg: #F0FDF4;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-size: 18px;
+    line-height: 1.65;
+    padding-bottom: 40px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #8B1E24 0%, #B8332A 100%);
+    color: #FFFFFF;
+    padding: 24px 18px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  header .subtitle {
+    font-size: 16px;
+    opacity: 0.95;
+    margin: 0;
+  }
+
+  nav.day-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    background: #FFFFFF;
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  nav.day-tabs a {
+    flex: 1;
+    text-align: center;
+    padding: 14px 4px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 17px;
+    border-right: 1px solid var(--border);
+  }
+
+  nav.day-tabs a:last-child {
+    border-right: none;
+  }
+
+  nav.day-tabs a:active,
+  nav.day-tabs a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+
+  .hotel-banner {
+    background: var(--card-bg);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 6px rgba(158, 42, 43, 0.08);
+  }
+
+  .hotel-banner h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hotel-banner p {
+    margin: 4px 0;
+    font-size: 16px;
+    color: var(--text-sub);
+  }
+
+  .day-section {
+    scroll-margin-top: 62px;
+    margin-bottom: 32px;
+  }
+
+  .day-header {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .day-header span.tag {
+    background: rgba(255,255,255,0.22);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .item-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+
+  .item-card.highlight {
+    border-left: 6px solid var(--accent);
+    background: #FFFDF9;
+  }
+
+  .time-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .time-badge {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 17px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid #F3D1D1;
+  }
+
+  .type-badge {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: #F3F4F6;
+    color: #374151;
+  }
+
+  .type-badge.meal {
+    background: var(--accent-bg);
+    color: #B45309;
+  }
+
+  .item-title {
+    margin: 6px 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111111;
+  }
+
+  .item-desc {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: var(--text-sub);
+  }
+
+  .parking-box {
+    background-color: var(--park-green-bg);
+    border: 1px solid #BBF7D0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 16px;
+    color: #14532D;
+  }
+
+  .parking-box strong {
+    color: var(--park-green);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    flex: 1;
+    min-width: 135px;
+    text-align: center;
+  }
+
+  .btn-map {
+    background-color: var(--nav-blue-bg);
+    color: var(--nav-blue);
+    border: 1px solid #BFDBFE;
+  }
+
+  .btn-tel {
+    background-color: #F3F4F6;
+    color: #1F2937;
+    border: 1px solid #D1D5DB;
+  }
+
+  .backup-section {
+    background: #FFFFFF;
+    border: 2px dashed #C7B9A5;
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-top: 24px;
+  }
+
+  .backup-section h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #7C2D12;
+  }
+
+  .backup-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #EFECE6;
+    font-size: 17px;
+  }
+
+  .backup-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 15px;
+    color: #777777;
+    margin-top: 28px;
+    padding: 0 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏮 2027 台南春節家族旅行</h1>
+  <p class="subtitle">2/4（四）– 2/6（六）｜4 大 1 小自駕輕鬆行</p>
+</header>
+
+<nav class="day-tabs">
+  <a href="#day1">2/4 (四)<br><small>小年夜前</small></a>
+  <a href="#day2">2/5 (五)<br><small>除夕圍爐</small></a>
+  <a href="#day3">2/6 (六)<br><small>大年初一</small></a>
+  <a href="#backup">雨天/備案</a>
+</nav>
+
+<div class="container">
+
+  <!-- 住宿資訊卡 -->
+  <div class="hotel-banner">
+    <h2>🏨 兩晚住宿：和逸飯店・台南西門館</h2>
+    <p><strong>地址：</strong>台南市中西區西門路一段 658 之 2 號</p>
+    <p><strong>入住 / 退房：</strong>16:00 入住 ／ 11:00 退房</p>
+    <p><strong>停車：</strong>與新光三越新天地共用地下停車場（永福路一段或和意路入口，房客可折抵）</p>
+    <div class="btn-group">
+      <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=和逸飯店台南西門館" target="_blank">📍 導航至飯店</a>
+      <a class="btn btn-tel" href="tel:067026699">📞 撥打飯店櫃檯</a>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <section id="day1" class="day-section">
+    <div class="day-header">
+      <span>Day 1｜2/4（四）</span>
+      <span class="tag">年貨大街・外帶大菜</span>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">08:00</span>
+        <span class="type-badge">自駕出發</span>
+      </div>
+      <div class="item-title">員林出發前往台南新化</div>
+      <p class="item-desc">走國道 1 號或國道 3 號接國 8 往新化，車程約 1.5～2 小時，沿途視需求停休息站。</p>
+    </div>
+
+    <div class="item-card highlight">
+      <div class="time-row">
+        <span class="time-badge">09:45 – 11:15</span>
+        <span class="type-badge">春節市集</span>
+      </div>
+      <div class="item-title">2027 新化年貨大街（閉幕最後一天）</div>
+      <p class="item-desc">逛年貨市集、看新化老街巴洛克建築，大目降文化園區視長輩與孩子體力彈性散步 15 分鐘。</p>
+      <div class="parking-box">
+        <strong>🅿️ 停車建議：</strong>勿開進中正路管制區，請停「新化武德殿停車場」或「新化區公所周邊車格」，步行 3 分鐘即達。
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=新化老街" target="_blank">📍 導航新化老街</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">11:30 – 12:30</span>
+        <span class="type-badge meal">新化午餐</span>
+      </div>
+      <div class="item-title">新化午餐（三選一順位）</div>
+      <p class="item-desc">
+        <strong>① 新化排骨麵</strong>（正新路 238-1 號，有冷氣＋專屬停車場最推薦）<br>
+        <strong>② 目鏡蝦仁飯</strong>（中正路 687 號）<br>
+        <strong>③ 街役場古蹟餐坊</strong>（中正路 500 號，可停新化地下停車場）
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=新化排骨麵新化店" target="_blank">📍 導航排骨麵</a>
+        <a class="btn btn-tel" href="tel:065905711">📞 排骨麵電話</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">13:15 – 14:00</span>
+        <span class="type-badge">戶外藝術</span>
+      </div>
+      <div class="item-title">臺南藝術雙年展戶外作品</div>
+      <p class="item-desc">前往<strong>湯德章紀念公園</strong>，欣賞建築師藤本壯介戶外作品《迴圈／打開的環》，散步拍照約 30–40 分鐘。</p>
+      <div class="parking-box">
+        <strong>🅿️ 停車建議：</strong>可停「公11地下停車場」或民生路一段、中正路周邊路邊車格。
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=湯德章紀念公園" target="_blank">📍 導航紀念公園</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">14:15 – 16:40</span>
+        <span class="type-badge">入住休息</span>
+      </div>
+      <div class="item-title">抵達和逸飯店・辦理入住與休息</div>
+      <p class="item-desc">停好車後先寄放行李，16:00 進房讓長輩休息，小朋友可去 4 樓「奇趣操場」玩樂放電。</p>
+    </div>
+
+    <div class="item-card highlight">
+      <div class="time-row">
+        <span class="time-badge">17:00 取餐</span>
+        <span class="type-badge meal">外帶晚餐</span>
+      </div>
+      <div class="item-title">取外帶年菜回飯店享用（阿美 或 欣欣）</div>
+      <p class="item-desc">
+        預計 17:00 取預訂好的手路菜（阿美砂鍋鴨／紅蟳米糕，或欣欣南靖雞／滷大腸），帶回飯店 4F THE Lounge 或客房內輕鬆吃。<br>
+        <strong>💡 省力建議：</strong>傍晚市區車多難停，建議飯店門口搭計程車前往取餐（車程僅 6 分鐘、約 100 元），免找車位最輕鬆！
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-tel" href="tel:062222848">📞 阿美飯店</a>
+        <a class="btn btn-tel" href="tel:062222509">📞 欣欣餐廳</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">18:30 – 19:20</span>
+        <span class="type-badge">夜間散步</span>
+      </div>
+      <div class="item-title">神農街賞燈籠夜景（視體力自由參加）</div>
+      <p class="item-desc">飯後搭計程車前往神農街散步拍照約 30 分鐘；若長輩或孩子累了可直接取消，留在飯店休息。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南神農街" target="_blank">📍 導航神農街</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section id="day2" class="day-section">
+    <div class="day-header">
+      <span>Day 2｜2/5（五）除夕</span>
+      <span class="tag">悠閒圍爐・免長途開車</span>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">08:00 – 10:35</span>
+        <span class="type-badge">飯店慢活＋晨間散步</span>
+      </div>
+      <div class="item-title">飯店早餐 ＋ 奇趣操場（或孔廟／水萍塭散步）</div>
+      <p class="item-desc">
+        悠閒享用早餐後，小朋友可在 4F 奇趣操場玩樂；若想出門走走，也有兩個免門票、除夕照常開放的散步好去處：<br>
+        • <strong>台南孔廟園區</strong>（車程 3 分鐘）：百年老榕樹綠蔭散步、看松鼠。<br>
+        • <strong>水萍塭公園</strong>（就在午餐餐廳對面）：大草地與共融式兒童遊戲場，玩完直接走去吃午餐。
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南孔廟" target="_blank">📍 導航台南孔廟</a>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=水萍塭公園" target="_blank">📍 導航水萍塭公園</a>
+      </div>
+    </div>
+
+    <div class="item-card highlight">
+      <div class="time-row">
+        <span class="time-badge">11:00 – 12:30</span>
+        <span class="type-badge meal">除夕午餐・已預計</span>
+      </div>
+      <div class="item-title">除夕午餐：鑫鮮海產</div>
+      <p class="item-desc"><strong>地址：</strong>台南市南區夏林路 135 號（距飯店車程僅 7 分鐘）。11:00 第一輪開門即入座，現點野生海魚與熱炒，出菜最快。</p>
+      <div class="parking-box">
+        <strong>🅿️ 停車建議：</strong>夏林路兩側路邊車格（11:00 車位較多），若滿位可停距離約 500 公尺的「水萍塭公園地下停車場」。
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://maps.app.goo.gl/cHEGAGhbKSZU2DjJ9" target="_blank">📍 導航鑫鮮海產</a>
+        <a class="btn btn-tel" href="tel:062923808">📞 撥打鑫鮮</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">12:30 – 13:20</span>
+        <span class="type-badge">飯後拍照散步</span>
+      </div>
+      <div class="item-title">藍晒圖文創園區 ＆ 下午飯店午休</div>
+      <p class="item-desc">
+        午餐後順路至<strong>藍晒圖文創園區</strong>（距飯店步行 3 分鐘）拍立體藍晒圖大壁畫（除夕文創小店多公休，戶外裝置照常開放拍照），13:30 回飯店午睡休息；下午若不想待在房間，也可前往<strong>除夕照常開館的「臺南市美術館 2 館」</strong>吹冷氣看展（10:00–17:00）。
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=藍晒圖文創園區" target="_blank">📍 導航藍晒圖園區</a>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=臺南市美術館2館" target="_blank">📍 導航南美館2館</a>
+      </div>
+    </div>
+
+    <div class="item-card highlight">
+      <div class="time-row">
+        <span class="time-badge">18:00 – 20:00</span>
+        <span class="type-badge meal">除夕晚餐・已訂位</span>
+      </div>
+      <div class="item-title">除夕圍爐：酣呷餐酒 The Han-Jia</div>
+      <p class="item-desc"><strong>地址：</strong>台南市南區西門路一段 669 號。<br><strong>🚶 步行 2 分鐘即達！</strong>就在和逸飯店正對面，完全不用開車，吃完散步過馬路就能回房洗澡休息。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://maps.app.goo.gl/AuejzyEKssoQaeXHA" target="_blank">📍 查看餐廳位置</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section id="day3" class="day-section">
+    <div class="day-header">
+      <span>Day 3｜2/6（六）初一</span>
+      <span class="tag">阿美內用・走春北返</span>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">08:00 – 10:30</span>
+        <span class="type-badge">早餐退房</span>
+      </div>
+      <div class="item-title">飯店早餐 ＋ 辦理退房</div>
+      <p class="item-desc">建議 <strong>10:30 前完成退房並取車</strong>，避開 11:00 退房尖峰電梯與停車場排隊人潮。</p>
+    </div>
+
+    <div class="item-card highlight">
+      <div class="time-row">
+        <span class="time-badge">11:00 – 12:20</span>
+        <span class="type-badge meal">初一午餐</span>
+      </div>
+      <div class="item-title">初一團圓飯：阿美飯店（內用第一輪）</div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區民權路二段 98 號（距飯店車程約 6 分鐘）。大年初一 11:00 準時開門，入座第一輪品嚐經典砂鍋鴨、紅蟳米糕與蝦棗。</p>
+      <div class="parking-box">
+        <strong>🅿️ 初一停車重點（必看！）：</strong>初一市區車流大，強烈建議直接導航停「<strong>公11地下停車場</strong>」（忠義路二段與友愛街口，車位最多），停好車步行 3 分鐘（約 250 公尺）即達阿美飯店，免在巷口排隊等車位！
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南公11地下停車場" target="_blank">📍 導航公11停車場</a>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南阿美飯店" target="_blank">📍 導航阿美飯店</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">12:25 – 13:15</span>
+        <span class="type-badge">初一走春</span>
+      </div>
+      <div class="item-title">祀典武廟祈福 ＋ 赤崁樓走春</div>
+      <p class="item-desc">吃飽後<strong>免移車</strong>，從阿美飯店步行 5–7 分鐘即可到「臺灣祀典武廟」參拜祈福、順逛對面「赤崁樓」，沾沾新年喜氣後再散步回停車場取車。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=臺灣祀典武廟" target="_blank">📍 導航祀典武廟</a>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=赤崁樓" target="_blank">📍 導航赤崁樓</a>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="time-row">
+        <span class="time-badge">13:20 – 15:30</span>
+        <span class="type-badge">平安返程</span>
+      </div>
+      <div class="item-title">自駕北返員林</div>
+      <p class="item-desc">取車後走公園路／西門路接國道 8 號轉國道 1 號或國道 3 號北上，平安回家。</p>
+    </div>
+  </section>
+
+  <!-- 備案區 -->
+  <section id="backup" class="backup-section">
+    <h2>☂️ 貼心備案（雨天／臨時調整）</h2>
+    <div class="backup-item">
+      <strong>1. 除夕＆雨天室內備案（臺南市美術館 2 館）：</strong><br>
+      距離飯店車程僅 3 分鐘（公11地下停車場正上方），除夕 10:00–17:00 照常開館（大年初一休館），全室內冷氣吹展、有無障礙電梯，最適合長輩與推車。
+    </div>
+    <div class="backup-item">
+      <strong>2. 2/4 外帶年菜備案（梅鑫海產店）：</strong><br>
+      若阿美或欣欣外帶額滿，可改預訂海安路「梅鑫海產店」（06-229-6978）外帶炒阿拉肉、炸花枝丸、炒飯與魚湯。
+    </div>
+    <div class="backup-item">
+      <strong>3. 2/5 下午放電備案（河樂廣場）：</strong><br>
+      除了飯店 4 樓奇趣操場，步行約 10 分鐘可到河樂廣場散步看夕陽，空間寬敞平緩好走。
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  祝全家人 2027 新春愉快・旅途平安順心 🧧
+</footer>
+
+</body>
+</html>
