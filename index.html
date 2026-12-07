@@ -10,6 +10,8 @@
     --primary-light: #FDF3F3;
     --accent: #D97706;
     --accent-bg: #FEF7EC;
+    --sweet: #DB2777;
+    --sweet-bg: #FDF2F8;
     --bg: #FAF8F5;
     --card-bg: #FFFFFF;
     --text-main: #222222;
@@ -50,6 +52,10 @@
     font-size: 24px;
     font-weight: 800;
     letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
   header .subtitle {
@@ -61,22 +67,25 @@
   nav.day-tabs {
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
     display: flex;
     background: #FFFFFF;
     border-bottom: 2px solid var(--border);
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    overflow-x: auto;
   }
 
   nav.day-tabs a {
     flex: 1;
+    min-width: 66px;
     text-align: center;
-    padding: 14px 4px;
+    padding: 12px 2px;
     text-decoration: none;
     color: var(--text-main);
     font-weight: 700;
-    font-size: 17px;
+    font-size: 15px;
     border-right: 1px solid var(--border);
+    transition: background-color 0.2s, color 0.2s;
   }
 
   nav.day-tabs a:last-child {
@@ -135,13 +144,23 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .day-header.sweet-header {
+    background: linear-gradient(135deg, #BE185D 0%, #DB2777 100%);
+  }
+
+  .day-header.map-header {
+    background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
   }
 
   .day-header span.tag {
     background: rgba(255,255,255,0.22);
     padding: 3px 10px;
     border-radius: 20px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
   }
 
@@ -159,10 +178,15 @@
     background: #FFFDF9;
   }
 
+  .item-card.sweet-card {
+    border-left: 6px solid var(--sweet);
+    background: #FFFBFD;
+  }
+
   .time-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 6px;
     flex-wrap: wrap;
   }
@@ -171,10 +195,20 @@
     background-color: var(--primary-light);
     color: var(--primary);
     font-weight: 800;
-    font-size: 17px;
-    padding: 4px 12px;
+    font-size: 16px;
+    padding: 4px 10px;
     border-radius: 8px;
     border: 1px solid #F3D1D1;
+  }
+
+  .area-badge {
+    background-color: #EEF2FF;
+    color: #3730A3;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    border: 1px solid #C7D2FE;
   }
 
   .type-badge {
@@ -184,11 +218,21 @@
     border-radius: 8px;
     background: #F3F4F6;
     color: #374151;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   .type-badge.meal {
     background: var(--accent-bg);
     color: #B45309;
+    border: 1px solid #FDE68A;
+  }
+
+  .type-badge.sweet {
+    background: var(--sweet-bg);
+    color: #9D174D;
+    border: 1px solid #FBCFE8;
   }
 
   .item-title {
@@ -196,12 +240,77 @@
     font-size: 20px;
     font-weight: 800;
     color: #111111;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .item-desc {
     margin: 0 0 10px;
     font-size: 17px;
     color: var(--text-sub);
+  }
+
+  .food-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+
+  .food-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFBF2;
+    border: 1.5px solid #F5D08A;
+    border-radius: 20px;
+    padding: 4px 12px 4px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #78350F;
+    box-shadow: 0 1px 2px rgba(217, 119, 6, 0.1);
+  }
+
+  .food-chip.sweet-chip {
+    background: #FFF5F9;
+    border-color: #F9A8D4;
+    color: #831843;
+  }
+
+  .cartoon-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cartoon-icon-lg {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+  }
+
+  .inline-food-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    vertical-align: middle;
+    margin: 2px 2px;
+    border: 1px solid #FDE68A;
   }
 
   .parking-box {
@@ -218,6 +327,16 @@
     color: var(--park-green);
   }
 
+  .note-box {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 12px;
+    font-size: 15px;
+    color: #92400E;
+  }
+
   .btn-group {
     display: flex;
     gap: 10px;
@@ -230,13 +349,13 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 10px 16px;
+    padding: 10px 14px;
     border-radius: 10px;
     font-size: 16px;
     font-weight: 700;
     text-decoration: none;
     flex: 1;
-    min-width: 135px;
+    min-width: 130px;
     text-align: center;
   }
 
@@ -250,6 +369,118 @@
     background-color: #F3F4F6;
     color: #1F2937;
     border: 1px solid #D1D5DB;
+  }
+
+  .btn-disabled {
+    background-color: #F9FAFB;
+    color: #6B7280;
+    border: 1px dashed #D1D5DB;
+    cursor: default;
+  }
+
+  .map-card {
+    background: #FFFFFF;
+    border: 2px solid #BFDBFE;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, 0.08);
+  }
+
+  .map-card h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    color: #1E3A8A;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .map-card p.map-sub {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #4B5563;
+  }
+
+  .leaflet-box {
+    width: 100%;
+    height: 410px;
+    border-radius: 12px;
+    border: 1.5px solid #CBD5E1;
+    z-index: 1;
+    background-color: #E5E3DF;
+  }
+
+  .custom-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 15px;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    text-align: center;
+  }
+
+  .pin-hotel { background-color: #9E2A2B; width: 34px !important; height: 34px !important; }
+  .pin-meal  { background-color: #D97706; width: 30px !important; height: 30px !important; }
+  .pin-sweet { background-color: #DB2777; width: 30px !important; height: 30px !important; }
+
+  .leaflet-popup-content {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 10px 12px;
+  }
+
+  .popup-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .popup-food {
+    color: #92400E;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .popup-link {
+    display: inline-block;
+    background: #EFF6FF;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 2px;
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
   }
 
   .backup-section {
@@ -277,6 +508,60 @@
     padding-bottom: 0;
   }
 
+
+  .spot-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 14px;
+  }
+
+  .spot-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #E5E7EB;
+  }
+
+  .spot-item:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .spot-info {
+    font-size: 16px;
+    color: #1F2937;
+    line-height: 1.45;
+  }
+
+  .spot-info small {
+    display: block;
+    font-size: 14px;
+    color: #6B7280;
+  }
+
+  .btn-mini-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background-color: var(--nav-blue-bg);
+    color: var(--nav-blue);
+    border: 1px solid #BFDBFE;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-mini-nav:active {
+    background-color: #DBEAFE;
+  }
+
   footer {
     text-align: center;
     font-size: 15px;
@@ -288,6 +573,165 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+  <defs>
+    <symbol id="icon-noodle" viewBox="0 0 36 36">
+      <path d="M5 18 C5 27, 31 27, 31 18 Z" fill="#E11D48" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="11" y="26" width="14" height="3" rx="1.5" fill="#BE123C" stroke="#222" stroke-width="1.8"/>
+      <path d="M8 18 Q13 13 18 18 T28 18" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="14" cy="14" rx="5" ry="3.5" fill="#B45309" stroke="#222" stroke-width="1.8"/>
+      <circle cx="23" cy="15" r="2.2" fill="#22C55E" stroke="#222" stroke-width="1.5"/>
+      <line x1="19" y1="6" x2="32" y2="11" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="9" x2="32" y2="13" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-shrimp-rice" viewBox="0 0 36 36">
+      <path d="M6 19 C6 28, 30 28, 30 19 Z" fill="#3B82F6" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 19 C8 12, 28 12, 28 19" fill="#FFFBEB" stroke="#222" stroke-width="2"/>
+      <path d="M12 15 C12 10, 22 10, 23 15 C23 17, 19 17, 18 15" fill="#FB7185" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M23 15 L26 13 L25 17 Z" fill="#F43F5E" stroke="#222" stroke-width="1.4"/>
+      <circle cx="15" cy="13.5" r="1" fill="#222"/>
+    </symbol>
+    <symbol id="icon-duck-pot" viewBox="0 0 36 36">
+      <path d="M6 18 C6 28, 30 28, 30 18 Z" fill="#92400E" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="3" y="17" width="4" height="3" rx="1.5" fill="#78350F" stroke="#222" stroke-width="1.8"/>
+      <rect x="29" y="17" width="4" height="3" rx="1.5" fill="#78350F" stroke="#222" stroke-width="1.8"/>
+      <ellipse cx="16" cy="16" rx="6" ry="4" fill="#D97706" stroke="#222" stroke-width="1.8"/>
+      <line x1="21" y1="14" x2="26" y2="11" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="26.5" cy="10.5" r="2" fill="#FEF3C7" stroke="#222" stroke-width="1.5"/>
+      <path d="M12 9 Q10 6 12 4" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M18 8 Q16 5 18 3" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-crab-rice" viewBox="0 0 36 36">
+      <rect x="7" y="21" width="22" height="7" rx="3" fill="#D97706" stroke="#222" stroke-width="2"/>
+      <ellipse cx="18" cy="17" rx="8" ry="5" fill="#EF4444" stroke="#222" stroke-width="2"/>
+      <circle cx="15" cy="12" r="1.5" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+      <circle cx="21" cy="12" r="1.5" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+      <path d="M10 15 Q6 11 9 8" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M26 15 Q30 11 27 8" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="9" cy="8" r="2.2" fill="#EF4444" stroke="#222" stroke-width="1.5"/>
+      <circle cx="27" cy="8" r="2.2" fill="#EF4444" stroke="#222" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-chicken" viewBox="0 0 36 36">
+      <ellipse cx="18" cy="26" rx="13" ry="3.5" fill="#E5E7EB" stroke="#222" stroke-width="1.8"/>
+      <path d="M9 23 C9 14, 26 14, 26 23 Z" fill="#D97706" stroke="#222" stroke-width="2"/>
+      <ellipse cx="22" cy="19" rx="5" ry="3.2" transform="rotate(-20 22 19)" fill="#B45309" stroke="#222" stroke-width="1.8"/>
+      <line x1="26" y1="16" x2="30" y2="13" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="13" r="1.8" fill="#FFF" stroke="#222" stroke-width="1.4"/>
+      <circle cx="12" cy="24" r="2" fill="#22C55E" stroke="#222" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="icon-braised" viewBox="0 0 36 36">
+      <ellipse cx="18" cy="25" rx="13" ry="4" fill="#F3F4F6" stroke="#222" stroke-width="2"/>
+      <ellipse cx="14" cy="21" rx="4.5" ry="2.8" fill="#92400E" stroke="#222" stroke-width="1.8"/>
+      <ellipse cx="22" cy="21" rx="4.5" ry="2.8" fill="#78350F" stroke="#222" stroke-width="1.8"/>
+      <ellipse cx="18" cy="17" rx="4.5" ry="2.8" fill="#B45309" stroke="#222" stroke-width="1.8"/>
+      <circle cx="18" cy="17" r="1.2" fill="#FDE68A"/>
+      <path d="M12 14 L15 12" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M21 13 L24 15" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-breakfast" viewBox="0 0 36 36">
+      <path d="M6 15 C6 10, 22 10, 22 15 L21 26 C21 27, 7 27, 7 26 Z" fill="#FDE68A" stroke="#222" stroke-width="2"/>
+      <path d="M8 16 C8 12, 20 12, 20 16 L19 25 L9 25 Z" fill="#FFFBEB"/>
+      <path d="M17 21 C15 24, 19 29, 25 29 C30 29, 32 25, 29 21 C27 19, 20 19, 17 21 Z" fill="#FFFFFF" stroke="#222" stroke-width="1.8"/>
+      <circle cx="24" cy="24" r="3.2" fill="#F59E0B" stroke="#222" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-fish" viewBox="0 0 36 36">
+      <path d="M5 18 C10 10, 23 10, 27 18 C23 26, 10 26, 5 18 Z" fill="#38BDF8" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M26 18 L32 12 L30 18 L32 24 Z" fill="#0284C7" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="11" cy="16.5" r="2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+      <circle cx="10.5" cy="16.5" r="1" fill="#222"/>
+      <path d="M16 15 Q18 18 16 21" fill="none" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-stirfry" viewBox="0 0 36 36">
+      <path d="M7 20 C7 28, 25 28, 25 20 Z" fill="#374151" stroke="#222" stroke-width="2"/>
+      <line x1="25" y1="21" x2="33" y2="18" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="13" cy="17" r="2.5" fill="#22C55E" stroke="#222" stroke-width="1.5"/>
+      <circle cx="18" cy="16" r="2.5" fill="#F97316" stroke="#222" stroke-width="1.5"/>
+      <circle cx="16" cy="12" r="2" fill="#EF4444" stroke="#222" stroke-width="1.4"/>
+      <path d="M10 11 Q8 8 11 6" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-bistro" viewBox="0 0 36 36">
+      <path d="M8 9 L16 9 L15 17 C15 20, 9 20, 9 17 Z" fill="#F43F5E" stroke="#222" stroke-width="1.8"/>
+      <line x1="12" y1="19" x2="12" y2="27" stroke="#222" stroke-width="2"/>
+      <line x1="8" y1="27" x2="16" y2="27" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      <path d="M20 9 L28 9 L27 17 C27 20, 21 20, 21 17 Z" fill="#FBBF24" stroke="#222" stroke-width="1.8"/>
+      <line x1="24" y1="19" x2="24" y2="27" stroke="#222" stroke-width="2"/>
+      <line x1="20" y1="27" x2="28" y2="27" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 5 L18 3 M19 6 L21 5" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-shrimp-roll" viewBox="0 0 36 36">
+      <line x1="7" y1="29" x2="29" y2="7" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="13" cy="23" r="4.2" fill="#F59E0B" stroke="#222" stroke-width="1.8"/>
+      <circle cx="19" cy="17" r="4.2" fill="#D97706" stroke="#222" stroke-width="1.8"/>
+      <circle cx="24.5" cy="11.5" r="3.8" fill="#F59E0B" stroke="#222" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-meatball" viewBox="0 0 36 36">
+      <line x1="18" y1="5" x2="18" y2="32" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="18" cy="11" r="4.2" fill="#FDE68A" stroke="#222" stroke-width="1.8"/>
+      <circle cx="18" cy="19" r="4.2" fill="#FCD34D" stroke="#222" stroke-width="1.8"/>
+      <circle cx="18" cy="27" r="4.2" fill="#FDE68A" stroke="#222" stroke-width="1.8"/>
+      <circle cx="16.8" cy="10.5" r="0.8" fill="#222"/>
+      <circle cx="19.2" cy="10.5" r="0.8" fill="#222"/>
+    </symbol>
+    <symbol id="icon-fried-rice" viewBox="0 0 36 36">
+      <path d="M5 21 C5 29, 31 29, 31 21 Z" fill="#0D9488" stroke="#222" stroke-width="2"/>
+      <path d="M7 21 C8 12, 28 12, 29 21 Z" fill="#FBBF24" stroke="#222" stroke-width="2"/>
+      <circle cx="14" cy="17" r="1.3" fill="#EF4444"/>
+      <circle cx="21" cy="17" r="1.3" fill="#22C55E"/>
+      <circle cx="18" cy="14.5" r="1.3" fill="#FB7185"/>
+    </symbol>
+    <symbol id="icon-fish-soup" viewBox="0 0 36 36">
+      <path d="M5 18 C5 27, 31 27, 31 18 Z" fill="#F97316" stroke="#222" stroke-width="2"/>
+      <path d="M8 18 L28 18" stroke="#FEF3C7" stroke-width="3"/>
+      <path d="M12 16 C15 12, 22 12, 24 16" fill="#E0F2FE" stroke="#222" stroke-width="1.8"/>
+      <path d="M14 9 Q12 6 14 4" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M21 9 Q19 6 21 4" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-bread" viewBox="0 0 36 36">
+      <path d="M6 21 C6 12, 30 12, 30 21 L29 26 C29 27.5, 7 27.5, 7 26 Z" fill="#D97706" stroke="#222" stroke-width="2"/>
+      <path d="M12 15 L15 19 M18 14 L20 19 M24 15 L23 19" stroke="#FEF3C7" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="13" cy="23" r="1" fill="#222"/>
+      <circle cx="23" cy="23" r="1" fill="#222"/>
+      <path d="M16.5 23.5 Q18 25 19.5 23.5" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-coffee" viewBox="0 0 36 36">
+      <path d="M8 15 L24 15 L22 27 C22 28.5, 10 28.5, 10 27 Z" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
+      <path d="M24 17 C29 17, 29 24, 23 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="16" cy="15" rx="8" ry="2.2" fill="#92400E" stroke="#222" stroke-width="1.5"/>
+      <path d="M13 10 Q11 7 13 5" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M19 10 Q17 7 19 5" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-milktea" viewBox="0 0 36 36">
+      <rect x="12" y="11" width="12" height="18" rx="4" fill="#FDE68A" stroke="#222" stroke-width="2"/>
+      <rect x="14" y="6" width="8" height="5" rx="1.5" fill="#EC4899" stroke="#222" stroke-width="1.8"/>
+      <path d="M12 18 L24 18 L24 25 C24 27.5, 12 27.5, 12 25 Z" fill="#D97706"/>
+      <circle cx="15.5" cy="21" r="1" fill="#222"/>
+      <circle cx="20.5" cy="21" r="1" fill="#222"/>
+      <path d="M17 22.5 Q18 23.8 19 22.5" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-cake" viewBox="0 0 36 36">
+      <path d="M7 22 L29 22 L29 28 L7 28 Z" fill="#FBCFE8" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M7 22 L18 14 L29 22 Z" fill="#FFF1F2" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="18" cy="12" r="3.5" fill="#EF4444" stroke="#222" stroke-width="1.8"/>
+      <path d="M16 9 L18 10 L20 9" fill="none" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-bagel" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="11" fill="#F59E0B" stroke="#222" stroke-width="2"/>
+      <circle cx="18" cy="18" r="3.8" fill="#FAF8F5" stroke="#222" stroke-width="2"/>
+      <circle cx="13" cy="12" r="1" fill="#FFFBEB"/>
+      <circle cx="23" cy="13" r="1" fill="#FFFBEB"/>
+      <circle cx="24" cy="22" r="1" fill="#FFFBEB"/>
+      <circle cx="12" cy="22" r="1" fill="#FFFBEB"/>
+    </symbol>
+    <symbol id="icon-matcha" viewBox="0 0 36 36">
+      <path d="M6 25 L30 25 L28 16 L8 16 Z" fill="#4ADE80" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="7" y1="19" x2="29" y2="19" stroke="#15803D" stroke-width="1.6"/>
+      <line x1="6.5" y1="22" x2="29.5" y2="22" stroke="#15803D" stroke-width="1.6"/>
+      <path d="M11 16 C11 11, 25 11, 25 16 Z" fill="#16A34A" stroke="#222" stroke-width="1.8"/>
+      <circle cx="18" cy="10" r="2.2" fill="#EF4444" stroke="#222" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header>
   <h1>🏮 2027 台南春節家族旅行</h1>
   <p class="subtitle">2/4（四）– 2/6（六）｜4 大 1 小自駕輕鬆行</p>
@@ -297,7 +741,9 @@
   <a href="#day1">2/4 (四)<br><small>小年夜前</small></a>
   <a href="#day2">2/5 (五)<br><small>除夕圍爐</small></a>
   <a href="#day3">2/6 (六)<br><small>大年初一</small></a>
-  <a href="#backup">雨天/備案</a>
+  <a href="#sweets">甜點小吃<br><small>13間口袋</small></a>
+  <a href="#foodmap">GMap導航<br><small>單點＋多點</small></a>
+  <a href="#backup">雨天/備案<br><small>貼心提醒</small></a>
 </nav>
 
 <div class="container">
@@ -324,7 +770,7 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">08:00</span>
-        <span class="type-badge">自駕出發</span>
+        <span class="type-badge">🚗 自駕出發</span>
       </div>
       <div class="item-title">員林出發前往台南新化</div>
       <p class="item-desc">走國道 1 號或國道 3 號接國 8 往新化，車程約 1.5～2 小時，沿途視需求停休息站。</p>
@@ -333,7 +779,7 @@
     <div class="item-card highlight">
       <div class="time-row">
         <span class="time-badge">09:45 – 11:15</span>
-        <span class="type-badge">春節市集</span>
+        <span class="type-badge">🏮 春節市集</span>
       </div>
       <div class="item-title">2027 新化年貨大街（閉幕最後一天）</div>
       <p class="item-desc">逛年貨市集、看新化老街巴洛克建築，大目降文化園區視長輩與孩子體力彈性散步 15 分鐘。</p>
@@ -348,13 +794,23 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">11:30 – 12:30</span>
-        <span class="type-badge meal">新化午餐</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 新化午餐
+        </span>
       </div>
-      <div class="item-title">新化午餐（三選一順位）</div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-noodle"/></svg>
+        新化午餐（三選一順位）
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 招牌排骨麵</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-shrimp-rice"/></svg> 火燒蝦仁飯</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-bistro"/></svg> 古蹟簡餐</span>
+      </div>
       <p class="item-desc">
-        <strong>① 新化排骨麵</strong>（正新路 238-1 號，有冷氣＋專屬停車場最推薦）<br>
-        <strong>② 目鏡蝦仁飯</strong>（中正路 687 號）<br>
-        <strong>③ 街役場古蹟餐坊</strong>（中正路 500 號，可停新化地下停車場）
+        <strong>① 新化排骨麵</strong>（新化區正新路 238-1 號，有冷氣＋專屬停車場最推薦）<br>
+        <strong>② 目鏡蝦仁飯</strong>（新化區中正路 687 號）<br>
+        <strong>③ 街役場古蹟餐坊</strong>（新化區中正路 500 號，可停新化地下停車場）
       </p>
       <div class="btn-group">
         <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=新化排骨麵新化店" target="_blank">📍 導航排骨麵</a>
@@ -365,7 +821,7 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">13:15 – 14:00</span>
-        <span class="type-badge">戶外藝術</span>
+        <span class="type-badge">🎨 戶外藝術</span>
       </div>
       <div class="item-title">臺南藝術雙年展戶外作品</div>
       <p class="item-desc">前往<strong>湯德章紀念公園</strong>，欣賞建築師藤本壯介戶外作品《迴圈／打開的環》，散步拍照約 30–40 分鐘。</p>
@@ -380,7 +836,7 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">14:15 – 16:40</span>
-        <span class="type-badge">入住休息</span>
+        <span class="type-badge">🛏️ 入住休息</span>
       </div>
       <div class="item-title">抵達和逸飯店・辦理入住與休息</div>
       <p class="item-desc">停好車後先寄放行李，16:00 進房讓長輩休息，小朋友可去 4 樓「奇趣操場」玩樂放電。</p>
@@ -389,11 +845,22 @@
     <div class="item-card highlight">
       <div class="time-row">
         <span class="time-badge">17:00 取餐</span>
-        <span class="type-badge meal">外帶晚餐</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-duck-pot"/></svg> 外帶晚餐
+        </span>
       </div>
-      <div class="item-title">取外帶年菜回飯店享用（阿美 或 欣欣）</div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-crab-rice"/></svg>
+        取外帶年菜回飯店享用（阿美 或 欣欣）
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-duck-pot"/></svg> 砂鍋鴨</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-crab-rice"/></svg> 紅蟳米糕</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-chicken"/></svg> 南靖雞</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-braised"/></svg> 滷大腸</span>
+      </div>
       <p class="item-desc">
-        預計 17:00 取預訂好的手路菜（阿美砂鍋鴨／紅蟳米糕，或欣欣南靖雞／滷大腸），帶回飯店 4F THE Lounge 或客房內輕鬆吃。<br>
+        預計 17:00 取預訂好的手路菜（阿美<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-duck-pot"/></svg>砂鍋鴨</span>／<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-crab-rice"/></svg>紅蟳米糕</span>，或欣欣<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-chicken"/></svg>南靖雞</span>／<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-braised"/></svg>滷大腸</span>），帶回飯店 4F THE Lounge 或客房內輕鬆吃。<br>
         <strong>💡 省力建議：</strong>傍晚市區車多難停，建議飯店門口搭計程車前往取餐（車程僅 6 分鐘、約 100 元），免找車位最輕鬆！
       </p>
       <div class="btn-group">
@@ -405,7 +872,7 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">18:30 – 19:20</span>
-        <span class="type-badge">夜間散步</span>
+        <span class="type-badge">🏮 夜間散步</span>
       </div>
       <div class="item-title">神農街賞燈籠夜景（視體力自由參加）</div>
       <p class="item-desc">飯後搭計程車前往神農街散步拍照約 30 分鐘；若長輩或孩子累了可直接取消，留在飯店休息。</p>
@@ -425,11 +892,16 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">08:00 – 10:35</span>
-        <span class="type-badge">飯店慢活＋晨間散步</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-breakfast"/></svg> 飯店慢活＋晨間散步
+        </span>
       </div>
-      <div class="item-title">飯店早餐 ＋ 奇趣操場（或孔廟／水萍塭散步）</div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-breakfast"/></svg>
+        飯店早餐 ＋ 奇趣操場（或孔廟／水萍塭散步）
+      </div>
       <p class="item-desc">
-        悠閒享用早餐後，小朋友可在 4F 奇趣操場玩樂；若想出門走走，也有兩個免門票、除夕照常開放的散步好去處：<br>
+        悠閒享用<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-breakfast"/></svg>飯店早餐</span>後，小朋友可在 4F 奇趣操場玩樂；若想出門走走，也有兩個免門票、除夕照常開放的散步好去處：<br>
         • <strong>台南孔廟園區</strong>（車程 3 分鐘）：百年老榕樹綠蔭散步、看松鼠。<br>
         • <strong>水萍塭公園</strong>（就在午餐餐廳對面）：大草地與共融式兒童遊戲場，玩完直接走去吃午餐。
       </p>
@@ -442,10 +914,19 @@
     <div class="item-card highlight">
       <div class="time-row">
         <span class="time-badge">11:00 – 12:30</span>
-        <span class="type-badge meal">除夕午餐・已預計</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-fish"/></svg> 除夕午餐・已預計
+        </span>
       </div>
-      <div class="item-title">除夕午餐：鑫鮮海產</div>
-      <p class="item-desc"><strong>地址：</strong>台南市南區夏林路 135 號（距飯店車程僅 7 分鐘）。11:00 第一輪開門即入座，現點野生海魚與熱炒，出菜最快。</p>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-fish"/></svg>
+        除夕午餐：鑫鮮海產
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-fish"/></svg> 現流野生海魚</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-stirfry"/></svg> 招牌台式熱炒</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市南區夏林路 135 號（距飯店車程僅 7 分鐘）。11:00 第一輪開門即入座，現點<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-fish"/></svg>野生海魚</span>與<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-stirfry"/></svg>熱炒</span>，出菜最快。</p>
       <div class="parking-box">
         <strong>🅿️ 停車建議：</strong>夏林路兩側路邊車格（11:00 車位較多），若滿位可停距離約 500 公尺的「水萍塭公園地下停車場」。
       </div>
@@ -458,7 +939,7 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">12:30 – 13:20</span>
-        <span class="type-badge">飯後拍照散步</span>
+        <span class="type-badge">📸 飯後拍照散步</span>
       </div>
       <div class="item-title">藍晒圖文創園區 ＆ 下午飯店午休</div>
       <p class="item-desc">
@@ -473,12 +954,21 @@
     <div class="item-card highlight">
       <div class="time-row">
         <span class="time-badge">18:00 – 20:00</span>
-        <span class="type-badge meal">除夕晚餐・已訂位</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-bistro"/></svg> 除夕晚餐・已訂位
+        </span>
       </div>
-      <div class="item-title">除夕圍爐：酣呷餐酒 The Han-Jia</div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-bistro"/></svg>
+        除夕圍爐：酣呷餐酒 The Han-Jia
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-bistro"/></svg> 創意餐酒料理＆特調</span>
+      </div>
       <p class="item-desc"><strong>地址：</strong>台南市南區西門路一段 669 號。<br><strong>🚶 步行 2 分鐘即達！</strong>就在和逸飯店正對面，完全不用開車，吃完散步過馬路就能回房洗澡休息。</p>
       <div class="btn-group">
         <a class="btn btn-map" href="https://maps.app.goo.gl/AuejzyEKssoQaeXHA" target="_blank">📍 查看餐廳位置</a>
+        <a class="btn btn-tel" href="tel:062257669">📞 06-225-7669</a>
       </div>
     </div>
   </section>
@@ -493,19 +983,34 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">08:00 – 10:30</span>
-        <span class="type-badge">早餐退房</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-breakfast"/></svg> 早餐退房
+        </span>
       </div>
-      <div class="item-title">飯店早餐 ＋ 辦理退房</div>
-      <p class="item-desc">建議 <strong>10:30 前完成退房並取車</strong>，避開 11:00 退房尖峰電梯與停車場排隊人潮。</p>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-breakfast"/></svg>
+        飯店早餐 ＋ 辦理退房
+      </div>
+      <p class="item-desc">享用<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-breakfast"/></svg>飯店早餐</span>後，建議 <strong>10:30 前完成退房並取車</strong>，避開 11:00 退房尖峰電梯與停車場排隊人潮。</p>
     </div>
 
     <div class="item-card highlight">
       <div class="time-row">
         <span class="time-badge">11:00 – 12:20</span>
-        <span class="type-badge meal">初一午餐</span>
+        <span class="type-badge meal">
+          <svg class="cartoon-icon"><use href="#icon-crab-rice"/></svg> 初一午餐
+        </span>
       </div>
-      <div class="item-title">初一團圓飯：阿美飯店（內用第一輪）</div>
-      <p class="item-desc"><strong>地址：</strong>台南市中西區民權路二段 98 號（距飯店車程約 6 分鐘）。大年初一 11:00 準時開門，入座第一輪品嚐經典砂鍋鴨、紅蟳米糕與蝦棗。</p>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-duck-pot"/></svg>
+        初一團圓飯：阿美飯店（內用第一輪）
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-duck-pot"/></svg> 砂鍋鴨</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-crab-rice"/></svg> 紅蟳米糕</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-shrimp-roll"/></svg> 手工蝦棗</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區民權路二段 98 號（距飯店車程約 6 分鐘）。大年初一 11:00 準時開門，入座第一輪品嚐經典<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-duck-pot"/></svg>砂鍋鴨</span>、<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-crab-rice"/></svg>紅蟳米糕</span>與<span class="inline-food-badge"><svg class="cartoon-icon" style="width:18px;height:18px;"><use href="#icon-shrimp-roll"/></svg>蝦棗</span>。</p>
       <div class="parking-box">
         <strong>🅿️ 初一停車重點（必看！）：</strong>初一市區車流大，強烈建議直接導航停「<strong>公11地下停車場</strong>」（忠義路二段與友愛街口，車位最多），停好車步行 3 分鐘（約 250 公尺）即達阿美飯店，免在巷口排隊等車位！
       </div>
@@ -518,7 +1023,7 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">12:25 – 13:15</span>
-        <span class="type-badge">初一走春</span>
+        <span class="type-badge">🙏 初一走春</span>
       </div>
       <div class="item-title">祀典武廟祈福 ＋ 赤崁樓走春</div>
       <p class="item-desc">吃飽後<strong>免移車</strong>，從阿美飯店步行 5–7 分鐘即可到「臺灣祀典武廟」參拜祈福、順逛對面「赤崁樓」，沾沾新年喜氣後再散步回停車場取車。</p>
@@ -531,10 +1036,421 @@
     <div class="item-card">
       <div class="time-row">
         <span class="time-badge">13:20 – 15:30</span>
-        <span class="type-badge">平安返程</span>
+        <span class="type-badge">🏠 平安返程</span>
       </div>
       <div class="item-title">自駕北返員林</div>
       <p class="item-desc">取車後走公園路／西門路接國道 8 號轉國道 1 號或國道 3 號北上，平安回家。</p>
+    </div>
+  </section>
+
+  <!-- 甜點小吃口袋名單區（已全部校準真實門牌地址與電話） -->
+  <section id="sweets" class="day-section">
+    <div class="day-header sweet-header">
+      <span>🧁 台南甜點＆在地小吃口袋名單</span>
+      <span class="tag">已校準真實地址・春節先電聯</span>
+    </div>
+
+    <div class="note-box">
+      <strong>💡 春節貼心提醒：</strong>小年夜（2/4）至初一（2/6）許多職人甜點店與老店會調整營業時間或採預約制，出發前請善用下方「📞 電話確認」按鈕！
+    </div>
+
+    <!-- 1. 小丞事麵包 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 南區・國華街一段（近飯店）</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-bread"/></svg> 職人烘焙</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-bread"/></svg>
+        ① 小丞事麵包烘焙坊
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-bread"/></svg> 傷心吐司（菠蘿奶酥）</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-bread"/></svg> 鹽可頌 / 肉桂捲</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市南區國華街一段 106 號（距和逸飯店步行僅約 6 分鐘！）。招牌「傷心吐司」奶酥超厚實，建議出爐前先預訂以免撲空。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=小丞事麵包烘焙坊" target="_blank">📍 導航小丞事</a>
+        <a class="btn btn-tel" href="tel:062235536">📞 06-223-5536</a>
+      </div>
+    </div>
+
+    <!-- 2. 吃麵吧 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・保安路</span>
+        <span class="type-badge meal"><svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 創意台味麵食</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-noodle"/></svg>
+        ② 吃麵吧 Jai Mi Ba
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 炙燒牛舌拌麵</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 蛤蜊絲瓜湯麵</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 焦糖布丁</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區保安路 159 之 1 號（距飯店步行約 7 分鐘）。法式料理主廚開的文青麵店，不只是麵食厲害，飯後必點焦糖布丁。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南吃麵吧" target="_blank">📍 導航吃麵吧</a>
+        <a class="btn btn-tel" href="tel:062231665">📞 06-223-1665</a>
+      </div>
+    </div>
+
+    <!-- 3. StableNice BLDG -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・南寧街</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-coffee"/></svg> 老屋咖啡廳</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-coffee"/></svg>
+        ③ StableNice BLDG.
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-coffee"/></svg> 精品手沖 / 拿鐵</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 巴斯克乳酪 / 達克瓦茲</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區南寧街 83 巷 9 號（距飯店步行約 5 分鐘）。隱身在飯店後方靜巷的複合式老屋空間，環境舒適很適合下午喝咖啡歇腳。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=StableNice+BLDG" target="_blank">📍 導航 StableNice</a>
+        <span class="btn btn-disabled">📵 無電話（查粉專營業）</span>
+      </div>
+    </div>
+
+    <!-- 4. 曉咖啡 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・忠義路一段巷弄</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-coffee"/></svg> 質感咖啡甜點</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-coffee"/></svg>
+        ④ 曉咖啡 Akatsuki Coffee
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-coffee"/></svg> 單品手沖咖啡</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 日式手作布丁 / 戚風</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區忠義路一段 84 巷 6 弄 2 號（距飯店步行僅約 7 分鐘！）。隱身靜巷的日系老宅咖啡，下午 14:00 營業至晚間。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南曉咖啡" target="_blank">📍 導航曉咖啡</a>
+        <a class="btn btn-tel" href="tel:0912812850">📞 0912-812-850</a>
+      </div>
+    </div>
+
+    <!-- 5. 壽奶茶台南總店 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・郡西路</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-milktea"/></svg> 販賣機鮮奶茶</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-milktea"/></svg>
+        ⑤ 壽奶茶 台南總店
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-milktea"/></svg> 招牌原味鮮奶茶</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-milktea"/></svg> 抹茶 / 泰式鮮奶茶</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區郡西路 75 號（距飯店步行約 6 分鐘，近保安路）。台南人氣瓶裝鮮奶茶專賣，茶香濃郁順口，小朋友會很喜歡買瓶裝帶走。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=壽奶茶台南總店" target="_blank">📍 導航壽奶茶</a>
+        <span class="btn btn-disabled">📵 無電話（查 IG 營業）</span>
+      </div>
+    </div>
+
+    <!-- 6. 掌糕點 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 南區・南寧街（飯店旁）</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 台日手作糕點</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-cake"/></svg>
+        ⑥ 掌糕點
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 季節水果大福 / 紅豆餅</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 手作日式和菓子</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市南區南寧街 208 號（距和逸飯店步行僅約 4 分鐘！）。外觀文青可愛，甜度適中連長輩也能接受。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南掌糕點" target="_blank">📍 導航掌糕點</a>
+        <a class="btn btn-tel" href="tel:062233030">📞 06-223-3030</a>
+      </div>
+    </div>
+
+    <!-- 7. 甜蜜點日式貝果 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 南區・西門路一段（飯店斜對面）</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-bagel"/></svg> Q彈日式貝果</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-bagel"/></svg>
+        ⑦ 甜蜜點日式貝果專家（西門純白門市）
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-bagel"/></svg> 伯爵乳酪貝果</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-bagel"/></svg> 芋泥肉鬆 / 巧克力貝果</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市南區西門路一段 563 號（距和逸飯店步行約 5 分鐘）。口感 Q 彈不乾硬，買回飯店當隔天點心或車上零食超方便。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=甜蜜點日式貝果專家+西門純白意象門市" target="_blank">📍 導航甜蜜點貝果</a>
+        <a class="btn btn-tel" href="tel:062228298">📞 06-222-8298</a>
+      </div>
+    </div>
+
+    <!-- 8. 無名米糕 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・中山路巷弄</span>
+        <span class="type-badge meal"><svg class="cartoon-icon"><use href="#icon-fried-rice"/></svg> 必比登推薦老店</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-fried-rice"/></svg>
+        ⑧ 無名米糕（炮店米糕）
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-fried-rice"/></svg> 招牌肉燥米糕＋魚鬆</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-fish-soup"/></svg> 四神湯 / 魚丸湯</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區中山路 8 巷 5 號（距飯店車程約 5 分鐘，近湯德章紀念公園）。米其林必比登推薦，糯米粒粒分明淋上香濃肉燥與魚鬆，是正宗台南古早味。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=台南無名米糕炮店米糕" target="_blank">📍 導航無名米糕</a>
+        <a class="btn btn-tel" href="tel:062233817">📞 06-223-3817</a>
+      </div>
+    </div>
+
+    <!-- 9. 䖙 Thenn Leh 甜點 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・府前路一段巷弄</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 台語諧音「恬咧」</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-cake"/></svg>
+        ⑨ 䖙 Thenn Leh 甜點
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 季節水果戚風蛋糕</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 焦糖烤布丁 / 司康</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區府前路一段 122 巷 125 號（距飯店車程約 4 分鐘，近孔廟商圈）。店名取自台語「恬咧（安靜一下）」，下午 15:00 開門至深夜。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=䖙+Thenn+Leh" target="_blank">📍 導航 Thenn Leh</a>
+        <span class="btn btn-disabled">📵 無電話（查 IG 營業）</span>
+      </div>
+    </div>
+
+    <!-- 10. 綠町抹茶甜點專門店 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 中西區・府中街/孔廟對面</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-matcha"/></svg> 濃厚宇治抹茶</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-matcha"/></svg>
+        ⑩ 綠町抹茶甜點專門店
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-matcha"/></svg> 抹茶千層蛋糕</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-matcha"/></svg> 抹茶生乳捲 / 霜淇淋</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市中西區府中街 58 號（距飯店車程約 4 分鐘，就在孔廟商圈旁）。抹茶控必訪，Day 2 早上逛完台南孔廟可直接順路買一份抹茶千層！</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=綠町抹茶甜點專門店" target="_blank">📍 導航綠町抹茶</a>
+        <a class="btn btn-tel" href="tel:0908450888">📞 0908-450-888</a>
+      </div>
+    </div>
+
+    <!-- 11. 金水冷飲部（校正為新化區！） -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 新化區・Day 1 順遊圈</span>
+        <span class="type-badge sweet"><svg class="cartoon-icon"><use href="#icon-milktea"/></svg> 復古台味甜品</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-milktea"/></svg>
+        ⑪ 金水冷飲部（新化老店）
+      </div>
+      <div class="food-chips">
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-milktea"/></svg> 麵茶牛奶 / 古早味冰品</span>
+        <span class="food-chip sweet-chip"><svg class="cartoon-icon"><use href="#icon-cake"/></svg> 懷舊烤吐司 / 甜點</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市新化區信義路 227 號（就在新化老街旁！上午 07:00–11:30 營業）。Day 1 早上逛新化年貨大街時，可順路喝杯古早味冷飲或吃早餐點心。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=新化金水冷飲部" target="_blank">📍 導航金水冷飲部</a>
+        <a class="btn btn-tel" href="tel:065907966">📞 06-590-7966</a>
+      </div>
+    </div>
+
+    <!-- 12. 葉麥克中藥炸雞 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 新化區・Day 1 順遊圈</span>
+        <span class="type-badge meal"><svg class="cartoon-icon"><use href="#icon-chicken"/></svg> 新化排隊神級炸物</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-chicken"/></svg>
+        ⑫ 葉麥克中藥炸雞
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-chicken"/></svg> 中藥炸雞腿 / 雞翅</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-meatball"/></svg> 甜不辣 / 甘梅地瓜</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市新化區忠孝路 116-1 號（新化太子宮前，距新化老街車程 3 分鐘）。獨門中藥配方醃製、現炸超多汁，下午 14:30 開賣（春節時段建議先電聯確認）。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=葉麥克中藥炸雞" target="_blank">📍 導航葉麥克炸雞</a>
+        <a class="btn btn-tel" href="tel:0953477901">📞 0953-477-901</a>
+      </div>
+    </div>
+
+    <!-- 13. 新化林家汕頭意麵 -->
+    <div class="item-card sweet-card">
+      <div class="time-row">
+        <span class="area-badge">📍 新化區・Day 1 順遊圈</span>
+        <span class="type-badge meal"><svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 新化在地老麵店</span>
+      </div>
+      <div class="item-title">
+        <svg class="cartoon-icon-lg"><use href="#icon-noodle"/></svg>
+        ⑬ 新化林家汕頭意麵
+      </div>
+      <div class="food-chips">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-noodle"/></svg> 招牌乾意麵（附肉片）</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-braised"/></svg> 煙燻滷味切盤 / 餛飩湯</span>
+      </div>
+      <p class="item-desc"><strong>地址：</strong>台南市新化區正新路 208 號（就在新化排骨麵同一條路上！）。Day 1 逛新化年貨大街時，如果排骨麵人太多，走幾步路就能吃這間老字號意麵＋滷味。</p>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=新化林家汕頭意麵" target="_blank">📍 導航林家意麵</a>
+        <a class="btn btn-tel" href="tel:065982325">📞 06-598-2325</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 原生 Google Maps 多點＋單點快速導航清單 -->
+  <section id="foodmap" class="day-section">
+    <div class="day-header map-header">
+      <span>🗺️ 原生 Google Maps 導航清單</span>
+      <span class="tag">單點直達＋多點總覽</span>
+    </div>
+
+    <div class="note-box">
+      <strong>✅ 使用說明：</strong>每一間店家右側皆設有獨立的<strong>「📍 導航」</strong>按鈕，點下去直接開啟手機 Google Maps 單點導航；下方藍色大按鈕則可一次在 Google Maps 中載入該區所有地點查看相對位置。
+    </div>
+
+    <!-- 清單 1：新化區 6 處美食 -->
+    <div class="map-card">
+      <h3>📍 清單 ①｜新化區・Day 1 年貨大街順遊圈（共 6 處）</h3>
+      <p class="map-sub">點擊右側「📍 導航」可單點直達，或點下方按鈕一次載入 6 處：</p>
+      <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-info"><strong>1. 新化排骨麵（新化店）</strong><small>新化區正新路 238-1 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=新化排骨麵新化店" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>2. 新化林家汕頭意麵</strong><small>新化區正新路 208 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=新化林家汕頭意麵" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>3. 目鏡蝦仁飯</strong><small>新化區中正路 687 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=新化目鏡蝦仁飯" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>4. 街役場古蹟餐坊</strong><small>新化區中正路 500 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=新化街役場古蹟餐坊" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>5. 金水冷飲部（新化老店）</strong><small>新化區信義路 227 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=新化金水冷飲部" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>6. 葉麥克中藥炸雞</strong><small>新化區忠孝路 116-1 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=葉麥克中藥炸雞" target="_blank">📍 導航</a>
+        </li>
+      </ul>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/dir/新化排骨麵新化店/新化林家汕頭意麵/目鏡蝦仁飯/街役場古蹟餐坊/新化金水冷飲部/葉麥克中藥炸雞" target="_blank">🗺️ 用 Google Maps 一次開啟新化 6 處</a>
+      </div>
+    </div>
+
+    <!-- 清單 2：和逸飯店周邊正餐與鹹食圈（6 處） -->
+    <div class="map-card">
+      <h3>📍 清單 ②｜和逸飯店周邊・正餐＆鹹食圈（共 6 處）</h3>
+      <p class="map-sub">包含住宿基地與 5 間正餐／米糕／麵食名店：</p>
+      <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-info"><strong>🏨 和逸飯店・台南西門館</strong><small>中西區西門路一段 658 之 2 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=和逸飯店台南西門館" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍷 酣呷餐酒 The Han-Jia</strong><small>南區西門路一段 669 號（飯店正對面）</small></div>
+          <a class="btn-mini-nav" href="https://maps.app.goo.gl/AuejzyEKssoQaeXHA" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🐟 鑫鮮海產</strong><small>南區夏林路 135 號</small></div>
+          <a class="btn-mini-nav" href="https://maps.app.goo.gl/cHEGAGhbKSZU2DjJ9" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍜 吃麵吧 Jai Mi Ba</strong><small>中西區保安路 159 之 1 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=台南吃麵吧" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🦀 阿美飯店</strong><small>中西區民權路二段 98 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=台南阿美飯店" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍚 無名米糕（炮店米糕）</strong><small>中西區中山路 8 巷 5 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=台南無名米糕炮店米糕" target="_blank">📍 導航</a>
+        </li>
+      </ul>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/dir/和逸飯店台南西門館/酣呷餐酒/台南鑫鮮海產/台南吃麵吧/台南阿美飯店/台南無名米糕炮店米糕" target="_blank">🗺️ 用 Google Maps 一次開啟正餐 6 處</a>
+      </div>
+    </div>
+
+    <!-- 清單 3：和逸飯店周邊甜點咖啡圈（8 處） -->
+    <div class="map-card">
+      <h3>📍 清單 ③｜和逸飯店周邊・甜點咖啡飲品圈（共 8 處）</h3>
+      <p class="map-sub">全部集中在和逸飯店與孔廟周邊，可單點直達或一次開啟總覽：</p>
+      <ul class="spot-list">
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍞 小丞事麵包烘焙坊</strong><small>南區國華街一段 106 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=小丞事麵包烘焙坊" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🥯 甜蜜點日式貝果（西門純白門市）</strong><small>南區西門路一段 563 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=甜蜜點日式貝果專家+西門純白意象門市" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍡 掌糕點</strong><small>南區南寧街 208 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=台南掌糕點" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>☕ StableNice BLDG.</strong><small>中西區南寧街 83 巷 9 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=StableNice+BLDG" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🧋 壽奶茶 台南總店</strong><small>中西區郡西路 75 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=壽奶茶台南總店" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>☕ 曉咖啡 Akatsuki Coffee</strong><small>中西區忠義路一段 84 巷 6 弄 2 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=台南曉咖啡" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍰 䖙 Thenn Leh 甜點</strong><small>中西區府前路一段 122 巷 125 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=䖙+Thenn+Leh" target="_blank">📍 導航</a>
+        </li>
+        <li class="spot-item">
+          <div class="spot-info"><strong>🍵 綠町抹茶甜點專門店</strong><small>中西區府中街 58 號</small></div>
+          <a class="btn-mini-nav" href="https://www.google.com/maps/search/?api=1&query=綠町抹茶甜點專門店" target="_blank">📍 導航</a>
+        </li>
+      </ul>
+      <div class="btn-group">
+        <a class="btn btn-map" href="https://www.google.com/maps/dir/小丞事麵包烘焙坊/甜蜜點日式貝果專家+西門純白意象門市/台南掌糕點/StableNice+BLDG/壽奶茶台南總店/台南曉咖啡/䖙+Thenn+Leh/綠町抹茶甜點專門店" target="_blank">🗺️ 用 Google Maps 一次開啟甜點 8 處</a>
+      </div>
     </div>
   </section>
 
@@ -547,7 +1463,13 @@
     </div>
     <div class="backup-item">
       <strong>2. 2/4 外帶年菜備案（梅鑫海產店）：</strong><br>
-      若阿美或欣欣外帶額滿，可改預訂海安路「梅鑫海產店」（06-229-6978）外帶炒阿拉肉、炸花枝丸、炒飯與魚湯。
+      若阿美或欣欣外帶額滿，可改預訂海安路「梅鑫海產店」（06-229-6978）外帶：
+      <div class="food-chips" style="margin-top:6px;">
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-stirfry"/></svg> 炒阿拉肉</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-meatball"/></svg> 炸花枝丸</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-fried-rice"/></svg> 招牌炒飯</span>
+        <span class="food-chip"><svg class="cartoon-icon"><use href="#icon-fish-soup"/></svg> 鮮魚湯</span>
+      </div>
     </div>
     <div class="backup-item">
       <strong>3. 2/5 下午放電備案（河樂廣場）：</strong><br>
